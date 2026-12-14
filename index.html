@@ -208,7 +208,7 @@
     });
 
     let currentUser = "";
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx1zrkXG_4wTOug7VuI6hZFxX3bWTn3G4LF-SQ3Ebqnn35Ye5YyoKJRNiJp-c7sZsFlCw/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJjpt07MK2zJqZemL1Lj_MXTkxiltnxxTPr5KUIcy15qlqmOZKh-bJeCEEhIGvjuyXlg/exec";
 
     function checkUser() {
         const nameInput = document.getElementById('player-name').value.trim();
@@ -242,7 +242,7 @@
                 method: 'POST',
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain' },
-                body: JSON.stringify({ voter: voter, voteFor: voteFor })
+                body: JSON.stringify({ voter: voter, voteFor: voteFor, votedAt: new Date().toISOString(), requestId: crypto.randomUUID() })
             });
             document.getElementById('vote-section').classList.add('hidden');
             document.getElementById('finish-section').classList.remove('hidden');
