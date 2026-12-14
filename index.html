@@ -254,7 +254,7 @@
         }
     }
 
-</script>
-
+window.addEventListener('player-roster-updated',()=>{roster.splice(0,roster.length,...window.PLAYER_DATA);allowedUsers.splice(0,allowedUsers.length,...roster.map(p=>p.name),'Staff_01','Staff_02','Admin_Test');targets.replaceChildren();roster.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;targets.append(o);});updateTargetPreview();});</script>
+<script src="roster-client.js"></script>
 </body>
 </html>
