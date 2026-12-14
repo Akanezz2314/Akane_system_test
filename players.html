@@ -1,22 +1,22 @@
 <!DOCTYPE html>
 <html lang="th">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Player Status List - Victory Edition</title>
-    <style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Player — ไดโนอีสาน</title>
+<style>
         @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;600&display=swap');
 
-        body { 
-            font-family: 'Kanit', sans-serif; 
-            background: #000000; 
-            color: white; 
-            display: flex; 
-            flex-direction: column; 
-            align-items: center; 
-            min-height: 100vh; 
-            margin: 0; 
-            padding: 20px; 
+        body {
+            font-family: 'Kanit', sans-serif;
+            background: #000000;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
             overflow-x: hidden;
             position: relative;
         }
@@ -59,10 +59,10 @@
         }
 
         /* Effect หัวข้อ "ชัยชนะแด่ราชสำนัก" + ไฟสีฟ้า */
-        h1 { 
-            margin: 10px 0 40px; 
-            color: #ffffff; 
-            font-weight: 600; 
+        h1 {
+            margin: 10px 0 40px;
+            color: #ffffff;
+            font-weight: 600;
             letter-spacing: 2px;
             animation: blueFire 3s ease-in-out infinite;
         }
@@ -72,22 +72,22 @@
             50% { text-shadow: 0 -2px 4px #fff, 0 -4px 10px #93c5fd, 0 -8px 15px #3b82f6, 0 -15px 30px #2563eb; }
         }
 
-        .grid-container { 
-            display: grid; 
-            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); 
-            gap: 30px; 
-            width: 100%; 
-            max-width: 1200px; 
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 30px;
+            width: 100%;
+            max-width: 1200px;
         }
-        
-        .player-card { 
-            background: rgba(10, 10, 10, 0.8); 
+
+        .player-card {
+            background: rgba(10, 10, 10, 0.8);
             backdrop-filter: blur(15px);
-            padding: 25px 15px; 
-            border-radius: 20px; 
-            text-align: center; 
+            padding: 25px 15px;
+            border-radius: 20px;
+            text-align: center;
             border: 1px solid rgba(255, 255, 255, 0.05);
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
             cursor: pointer;
         }
 
@@ -127,125 +127,117 @@
 
         .modal-img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid #300101; margin-bottom: 20px; box-shadow: 0 0 20px rgba(0,0,0,0.5); }
         .modal-name { font-size: 2rem; margin: 0; color: #fbbf24; }
-        .modal-bio { 
-            margin-top: 20px; line-height: 1.6; color: #cbd5e1; text-align: left; 
-            background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px; 
+        .modal-bio {
+            margin-top: 20px; line-height: 1.6; color: #cbd5e1; text-align: left;
+            background: rgba(255,255,255,0.03); padding: 15px; border-radius: 15px;
             border-left: 3px solid #7f1d1d; max-height: 250px; overflow-y: auto; white-space: pre-wrap;
         }
 
         @keyframes glitchFlicker { 0%, 100% { opacity: 0.9; } 32% { opacity: 0.4; } 34% { opacity: 0.3; } 81% { opacity: 0.5; } }
         @keyframes textNoise { 0%, 90%, 100% { transform: scale(1); } 92% { transform: scale(1.05); } }
-    </style>
+
+* { box-sizing: border-box; }
+h1 { text-align: center; }
+button, input, select, textarea { font: inherit; }
+button { color: #eef6ff; background: #12314b; border: 1px solid #365a78; border-radius: 10px; padding: 9px 16px; cursor: pointer; }
+button:hover { background: #204c6c; }
+.toolbar { display:flex; flex-wrap:wrap; justify-content:center; gap:10px; margin:0 0 25px; }
+.help { max-width:800px; color:#b8c9d9; text-align:center; margin:0 0 24px; }
+.player-card { color:inherit; font:inherit; width:100%; }
+.player-img { object-fit:contain; background:#0b1620; }
+.player-name { overflow-wrap:anywhere; }
+.placeholder { display:flex; align-items:center; justify-content:center; color:#a7bdd0; font-size:14px; }
+.modal-img { object-fit:contain; }
+dialog { color:#f1f5f9; background:#101c29; border:1px solid #365a78; border-radius:20px; width:min(94vw,560px); max-height:90vh; padding:25px; }
+dialog::backdrop { background:rgba(0,0,0,.85); backdrop-filter:blur(8px); }
+.dialog-close { float:right; }
+label { display:block; margin:14px 0; text-align:left; }
+input, textarea, select { display:block; width:100%; padding:9px; color:#fff; background:#07111d; border:1px solid #42617a; border-radius:8px; margin-top:5px; }
+textarea { min-height:100px; }
+.actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:20px; }
+#notice { color:#a6e2cb; min-height:24px; text-align:center; max-width:850px; }
+[hidden] { display:none !important; }
+@media(max-width:480px) { .grid-container { grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; } .player-card { padding:18px 8px; } .player-img { width:90px; height:90px; } .player-name { font-size:1rem; } }
+@media(prefers-reduced-motion:reduce) { *,*::before,*::after { animation:none !important; transition:none !important; } #particle-canvas { display:none; } }
+</style>
 </head>
 <body>
-
-    <div class="bg-gradient"></div>
-    <canvas id="particle-canvas"></canvas>
-
-    <div class="counter-container">
-        <div class="total-label">จำนวนผู้รอดชีวิต</div>
-        <div class="survivor-count" id="count-display">0 / 15</div>
-    </div>
-
-    <!-- เปลี่ยนแค่หัวข้อตรงนี้ -->
-    <h1>ชัยชนะแด่ราชสำนัก</h1>
-
-    <div class="grid-container" id="player-grid">
-        <div class="player-card alive-card" onclick="openBio(1)"><img src="1.png" class="player-img"><div class="player-name">1. คีธ</div><div class="status-text">● ALIVE</div></div>
-        <div class="player-card dead-card" onclick="openBio(2)"><img src="2.png" class="player-img"><div class="player-name">2. เสอเหนียน</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(3)"><img src="3.png" class="player-img"><div class="player-name">3. คิมูระ</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(4)"><img src="4.png" class="player-img"><div class="player-name">4. สีน้ำ</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(5)"><img src="5.png" class="player-img"><div class="player-name">5. ชานหู</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(6)"><img src="6.png" class="player-img"><div class="player-name">6. เสวียนชงหยวน</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card alive-card" onclick="openBio(7)"><img src="7.png" class="player-img"><div class="player-name">7. ชิดาเระ</div><div class="status-text">● ALIVE</div></div>
-        <div class="player-card dead-card" onclick="openBio(8)"><img src="8.png" class="player-img"><div class="player-name">8. เซราลิธ</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(9)"><img src="9.png" class="player-img"><div class="player-name">9. คิมหันต์</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(10)"><img src="10.png" class="player-img"><div class="player-name">10. ไชนี่</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(11)"><img src="11.png" class="player-img"><div class="player-name">11. เฟิงมี่</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card alive-card" onclick="openBio(12)"><img src="12.png" class="player-img"><div class="player-name">12. อ็อคเทฟ</div><div class="status-text">● ALIVE</div></div>
-        <div class="player-card alive-card" onclick="openBio(13)"><img src="13.png" class="player-img"><div class="player-name">13. เมแกน</div><div class="status-text">● ALIVE</div></div>
-        <div class="player-card dead-card" onclick="openBio(14)"><img src="14.png" class="player-img"><div class="player-name">14. ฮุยปา</div><div class="status-text">✖ DEAD</div></div>
-        <div class="player-card dead-card" onclick="openBio(15)"><img src="15.png" class="player-img"><div class="player-name">15. ชื่อ</div><div class="status-text">✖ DEAD</div></div>
-    </div>
-
-    <div class="modal-overlay" id="modal-overlay" onclick="closeBio()">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <span class="close-modal" onclick="closeBio()">&times;</span>
-            <img id="modal-img" src="" class="modal-img">
-            <h2 id="modal-name" class="modal-name"></h2>
-            <div id="modal-bio" class="modal-bio"></div>
-        </div>
-    </div>
-
-    <script>
-        const playerDetails = {
-            1: { name: "คีธ", bio: `โฟเบียของผู้ปกครอง : ไม่มี\nชื่อ facebook : Angeline Enilegna\nชื่อตัวละคร : คีธ ครีดอน\nน้ำหนัก/ส่วนสูง : 71 kg/184 cm\nเพศ : ชาย\nอายุ : 35\nสัญชาติ/เชื้อชาติ : อังกฤษ🏴󠁧󠁢󠁥󠁮󠁧󠁿/อังกฤษ 🏴󠁧󠁢󠁥󠁮󠁧󠁿\nอื่น ๆ : \n- เป็นคนอังกฤษ อังกฤษแต้ๆ พูดสำเนียงบริติช (รอทะลุมิติก่อนเดี๋ยวเว้าจีนให้)\n- เชียร์บอลทีมไบรตัน ทีมบ้านเกิด\n- ชอบหยอกชอบแกล้ง แล้วก็ช่างหยอด ติดบริหารเสน่ห์\n- ทำงานเกี่ยวกับสภา ไม่สิดนตรี เอ้อ นั่นแหละ\n- ใส่แหวนนิ้วนางซ้าย แต่งงานแล้วคับ เป็นพ่อลูกสอง\n- ชอบแฟชั่น 70-80s กับร็อค เน้นในเกาะบ้านตัวเอง\n- พก BeanBoozled ไว้แกล้งคน` },
-            2: { name: "เสอเหนียน", bio: `โฟเบียของผู้ปกครอง : กบ คางคก\nชื่อ facebook : Pimpichaya Pim\nชื่อตัวละคร : เสอเหนียน\nน้ำหนัก/ส่วนสูง : 70/186\nเพศ : ไม่เปิดเผย(เปลี่ยนเพศไปมาได้)\nอายุ : ไม่ระบุแต่ 100+\nสัญชาติ/เชื้อชาติ : จีน/จีน\nอื่น ๆ :\n-เป็นหมอยาลึกลับมากฝีมือที่มักถูกจ้างวานโดยขุนนางชนชั้นสูงบ่อยๆ ว่ากันว่าทำยาได้ทุกแขนงไม่ว่าจะมหัศจรรย์พันลึกแค่ไหนถ้าจ่ายไหว\n-รูปลักษณ์คล้ายผู้ชายก็จริงแต่เป็นเพศไม่ระบุ\n-นักษัตรปีมะเส็ง Eคำแก้วมันเป็นโอโรจิมารุงู้` },
-            3: { name: "คิมูระ", bio: `โฟเบียของผู้ปกครอง : ตุ๊กแกบ้าน\nชื่อ facebook : Pattarathida Butsra\nชื่อตัวละคร : คิมุระ ไดจิ /Kimura Daichi\nน้ำหนัก/ส่วนสูง : 76 / 183\nเพศ : ชาย\nอายุ : 35\nสัญชาติ/เชื้อชาติ : ญี่ปุ่น/ญี่ปุ่น\nอื่น ๆ : -` },
-            4: { name: "สีน้ำ", bio: `โฟเบียของผู้ปกครอง : ซอมบี้ ศพ ศพเดินได้ แผลเน่า อวัยวะบิดเบี้ยว \nชื่อ facebook : Lasida Wasthong \nชื่อตัวละคร : สีน้ำ\nน้ำหนัก/ส่วนสูง : 60/180\nเพศ : ชาย\nอายุ : 25\nสัญชาติ/เชื้อชาติ : ไทย/ไทย\nอื่น ๆ : - ยิ้มเก่ง ยิ้มบ่อย ยิ้มโง่ด้วย ยิ้มตลอดจนเหมือนเสพ\n- สมาธิสั้นโฟกัสอะไรนานๆไม่ได้\n- วันนี้ท้องฟ้าสวยจัง\n- นั่นอะไรอะ\n- นี่ใช่นกรึเปล่า` },
-            5: { name: "ชานหู", bio: `โฟเบียของผู้ปกครอง : ฝูงมด/แมลงสาบ/แมงมุม/คอนเท้นเค้กเสมือนจริง\nชื่อ facebook : มินิ เป็นแมว\nชื่อตัวละคร : ชานหู | Shānhú\nน้ำหนัก/ส่วนสูง : 58 Kg. / 179 Cm.\nเพศ : ชาย\nอายุ : ~ 27\nสัญชาติ/เชื้อชาติ : จีน\nอื่น ๆ : - ใส่แหวนหยกไว้ที่นิ้ว\n- ตาไม่ค่อยสู้แสงเท่าไหร่` },
-            6: { name: "เสวียนชงหยวน", bio: `โฟเบียของผู้ปกครอง : จิ้งจก / ตุ๊กแก / ตาถลนออกจากเบ้า (กลัวเฉพาะภาพ อ่านคำบรรยายได้)\nชื่อ facebook : Torinne Dalton\nชื่อตัวละคร : เสวียน ชงหยวน (Xuán Chōg Yúan) / 玄 聪圆\nน้ำหนัก/ส่วนสูง : 64 ก.ก. / 179 ซ.ม.\nเพศ : ชาย\nอายุ : 42\nสัญชาติ/เชื้อชาติ : จีน\nอื่น ๆ : \n- ทำงานในไนท์คลับที่มีสังเวียนต่อสู้เพื่อสร้างความบันเทิงให้กับลูกค้าในกวางโจว ในฐานะโค้ชดูแลปักสู้สามคน ซุน เหม่ยหลง , จู อี้เฉิน และ ชา หนิงเฟิ่ง\n- ทำให้เขามีชื่อเล่นที่คนส่วนใหญ่เรียกกันว่า 'โค้ชเสวียน' ซึ่งเขาค่อนข้างยืดหยุ่นกับการเรียกชื่อ จะเรียกแบบไหนก็ได้ทั้งหมด\n- CV : Funaki Mahito` },
-            7: { name: "ชิดาเระ", bio: `โฟเบียของผู้ปกครอง : งู / ผีไทย aka ชฎา\nชื่อ facebook : gentamicin\nชื่อตัวละคร : ซากุระ ชิดาเระ | Zakura Shidare\nน้ำหนัก/ส่วนสูง : 56กก. / 170ซม.\nเพศ : หญิง\nอายุ : 24 ปี\nสัญชาติ/เชื้อชาติ : ญี่ปุ่น / ญี่ปุ่น\nอื่น ๆ :\n- CV: [Hayami Saori](<https://youtu.be/sle7Rd0ntWQ?t=44&si=aI5a396r-ey1R9Fl>)\n- มีน้องสาวและน้องชายอย่างละคนชื่อยาเอะกับยามะ\n- พกดาบไม้ไว้ตลอดเวลา และอุปกรณ์ของกุ๊กกิ๊กอย่างสมาร์ทโฟน กระเป๋าเงิน และลูกกวาด\n- ร่ำเรียนวิชาดาบจากอัศวินจากแดนไกล?` },
-            8: { name: "เซราลิธ", bio: `โฟเบียของผู้ปกครอง : —\nชื่อ facebook : Phanich Korlaork\nชื่อตัวละคร : เซราลิธ สตาร์ค | Zeralith Stark\nน้ำหนัก/ส่วนสูง : 196/72 \nเพศ : ชาย \nอายุ : ประมาณ 29 ปี \nสัญชาติ/เชื้อชาติ : ไอร์แลนด์ \nอื่น ๆ : \n- สายความรักเชิงผปค : FZ \n- ชายชาติทหาร แต่อยู่ในช่วงระหว่างพักเที่ยว` },
-            9: { name: "คิมหันต์", bio: `โฟเบียของผู้ปกครอง : รู, ผีภาพสยองขวัญแบบ no context\nชื่อ facebook : Momo Nostale\nชื่อตัวละคร : คิมหันต์ เหล่าสกุล | Kimhan Laosakul\nน้ำหนัก/ส่วนสูง : 63 / 172\nเพศ : ชาย\nอายุ : 25\nสัญชาติ/เชื้อชาติ : ไทย/ไทย\nอื่น ๆ :\n- หมอผีเล็บเจลหลากสีสัน\n- ค่อนข้างเป็นมิตรแต่เป็นคนไม่ยอมคน\n- ค่อนข้างหัวสมัยใหม่ วัยรุ่นตามเทรนด์\n- เมื่อเข้ามาใกล้จะได้กลิ่นคล้ายน้ำอบ\n- มีนิสัยล้นนิดๆ บางครั้งก็เป็นพวกบ้าหอบฟางพกของติดตัวมากมาย` },
-            10: { name: "ไชนี่", bio: `โฟเบียของผู้ปกครอง : แมงมุมกับคลิปปูเดินหรือปูมากกว่าสามตัวรวมกันในเฟรมเดียว คำบรรยายพอไหวแต่อยากให้เตือนล่วงหน้า รูปเห็นไม่ได้ในทุกแบบ จุดเติมเส้นก็ไม่ไหวค่ะ \n\nชื่อ facebook : รอระรุ่ง ไพลิน\nชื่อตัวละคร : ไชนี่\nน้ำหนัก/ส่วนสูง : 70/186\nเพศ : ชาย\nอายุ : 28\nสัญชาติ/เชื้อชาติ : อิตาเลี่ยน(?)\nอื่น ๆ : \nไชนี่คือไชนี่ ‘บทบาท’ของไชนี่คือมนุษย์ที่ท่องเที่ยวรอบโลกอย่างมีความสุข หลังจากเที่ยวไปในในยุโรปแล้วในที่สุดก็ถึงคิวของการท่องเที่ยวในทวีปเอเชียบ้างแล้ว!?\nเนื่องจากเป้าหมายปลายทางคือประเทศไทยเหมือนกันเลยติดสอยห้อยตามคณะทัวร์มาด้วย ว้าวเยาราช สุดยอดไปเลยมีพิซซ่าไหม!` },
-            11: { name: "เฟิงมี่", bio: `โฟเบียของผู้ปกครอง : แมง/แมลงมีขนทุกชนิด (กรอบดิสใหม่ที่เป็นผึ้งอันนั้นก็เห็นแล้วขนลุกอยู่ในระดับนึง) / ปีกผีเสื้อแบบซูมอินเห็นเกล็ด\n\nชื่อ facebook : แบม เตชินี โบว์ฟ้า\nชื่อตัวละคร : เฟิงมี่ Fēngmì\nน้ำหนัก/ส่วนสูง : 60/176\nเพศ : ชาย\nอายุ : หน้า 24 อายุจริงไม่ทราบ\nสัญชาติ/เชื้อชาติ : ตอนนี้จีน \nอื่น ๆ : \n- เป็นชาวสวนหนีเที่ยวท่านหนึ่ง\n- kapok\n- อย่าถามหาสาระจากคน ๆ นี้ให้มาก เพราะคุณจะไม่ได้อะไรเลย` },
-            12: { name: "อ็อคเทฟ", bio: `โฟเบียของผู้ปกครอง : -\nชื่อ facebook : Kanarat Worasathit\nชื่อตัวละคร : Octave\nน้ำหนัก/ส่วนสูง : ??/188\nเพศ : ชาย ?\nอายุ : 25\nสัญชาติ/เชื้อชาติ : เยอรมัน/เยอรมัน\nอื่น ๆ : - ฝรั่งท่านหนึ่งที่มาเที่ยวสงกรานต์แล้วยังไม่กลับ` },
-            13: { name: "เมแกน", bio: `โฟเบียของผู้ปกครอง : creepy pasta เรื่อง this man \nชื่อ facebook : Caoimhe LunarLunatic\nชื่อตัวละคร : เมแกน (Megan)\nน้ำหนัก/ส่วนสูง : 49 k.g. / 160 c.m. \nเพศ : หญิง\nอายุ : 22 ปี\nสัญชาติ/เชื้อชาติ : Australian / Australian - Chinese \nอื่น ๆ : \nลูกครึ่งออสเตรเลีย - จีน ที่อาศัยช่วงเรียนจบมาเที่ยวเล่นตามอำเภอใจก่อนหางานทำ\nสื่อสารได้ทั้งอังกฤษและจีน พ่อแม่สอนมาดีก็งี้—` },
-            14: { name: "ฮุยปา", bio: `โฟเบียของผู้ปกครอง : ไม่มี\nชื่อ facebook : อัยการ ชื่อเล่นไม่ใช่อาชีพ\nชื่อตัวละคร : ฮุยปา (灰八)\nน้ำหนัก/ส่วนสูง : 80 / 188\nเพศ : ชาย\nอายุ : ภายนอก 35\nสัญชาติ/เชื้อชาติ : Tecnically อิสราเอล\nอื่น ๆ : -` },
-            15: { name: "ชื่อ", bio: `โฟเบียของผู้ปกครอง : - \nชื่อ facebook : Cos Sathita\nชื่อตัวละคร : ชื่อ | Shi\nน้ำหนัก/ส่วนสูง : 78/182\nเพศ : ชาย\nอายุ : ภายนอก 20 ต้น ๆ\nสัญชาติ/เชื้อชาติ : ญี่ปุ่น/ญี่ปุ่น-จีน\nอื่น ๆ :\nปลายนิ้วเป็นสีแดง ดวงตาปิดด้วยเทปสีแดง,\nใส่ชุดกักคุรัน?,\nAdoptable designed by Gv Stava` }
-        };
-
-        function formatBioText(text) {
-            if (!text) return '';
-            return text
-                .replace(/\*\*(.*?)\*\*/g, '<b>$1</b>')
-                .replace(/\*(.*?)\*/g, '<i>$1</i>')
-                .replace(/__(.*?)__/g, '<u>$1</u>')
-                .replace(/~~(.*?)~~/g, '<s>$1</s>')
-                .replace(/\[(.*?)\]\(<?(.*?)(?:>)?\)/g, '<a href="$2" target="_blank">$1</a>');
-        }
-
-        function openBio(id) {
-            const player = playerDetails[id];
-            document.getElementById('modal-img').src = `${id}.png`;
-            document.getElementById('modal-name').innerText = player.name;
-            document.getElementById('modal-bio').innerHTML = formatBioText(player.bio);
-            document.getElementById('modal-overlay').style.display = 'flex';
-        }
-
-        function closeBio() { document.getElementById('modal-overlay').style.display = 'none'; }
-
-        function updateSurvivorCount() {
-            const totalPlayers = document.querySelectorAll('.player-card').length;
-            const alivePlayers = document.querySelectorAll('.alive-card').length;
-            document.getElementById('count-display').innerText = `${alivePlayers} / ${totalPlayers}`;
-        }
-
-        const canvas = document.getElementById('particle-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
-        window.addEventListener('resize', resize);
-        resize();
-
-        class Particle {
-            constructor() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 3 + 1;
-                this.speedX = Math.random() * 0.5 - 0.25;
-                this.speedY = Math.random() * -1.5 - 0.5;
-                this.opacity = Math.random() * 0.6 + 0.1;
-                // ปรับเป็นแสงสีฟ้า
-                this.color = Math.random() > 0.5 ? '#60a5fa' : '#93c5fd'; 
-            }
-            update() { this.x += this.speedX; this.y += this.speedY; if (this.y < 0) { this.y = canvas.height; this.x = Math.random() * canvas.width; } }
-            draw() { ctx.fillStyle = this.color; ctx.globalAlpha = this.opacity; ctx.beginPath(); ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2); ctx.fill(); }
-        }
-        function init() { for (let i = 0; i < 20; i++) { particles.push(new Particle()); } }
-        function animate() { ctx.clearRect(0, 0, canvas.width, canvas.height); particles.forEach(p => { p.update(); p.draw(); }); requestAnimationFrame(animate); }
-        init(); animate(); updateSurvivorCount();
-    </script>
+<div class="bg-gradient"></div>
+<div class="counter-container"><div class="total-label">จำนวนผู้รอดชีวิต</div><div class="survivor-count" id="count-display" aria-live="polite"></div></div>
+<h1>ไดโนอีสาน</h1>
+<div class="toolbar"><button id="edit-toggle" aria-pressed="false">แก้ไขข้อมูลผู้เล่น</button><button id="export" hidden>ดาวน์โหลดข้อมูลสำหรับเว็บไซต์</button><button id="reset" hidden>กลับไปใช้ข้อมูลเว็บไซต์</button></div>
+<p class="help" id="edit-help" hidden>กดการ์ดเพื่อแก้ชื่อ รูป สถานะ และประวัติ การบันทึกเก็บไว้ในเบราว์เซอร์นี้ หากต้องการให้ทุกคนเห็น ให้ดาวน์โหลดข้อมูลแล้วนำไฟล์ players-data.js ไปแทนในโปรเจกต์และเผยแพร่เว็บไซต์</p>
+<p id="notice" role="status"></p>
+<main class="grid-container" id="player-grid" aria-label="รายชื่อผู้เล่น"></main>
+<dialog id="bio-dialog" aria-labelledby="bio-name"><button class="dialog-close" id="close-bio">ปิด</button><div id="bio-image"></div><h2 id="bio-name"></h2><div class="modal-bio" id="bio-text"></div></dialog>
+<dialog id="edit-dialog" aria-labelledby="edit-title"><h2 id="edit-title">แก้ไขผู้เล่น</h2><form id="edit-form">
+<label>ชื่อตัวละคร<input id="edit-name" required maxlength="150"></label>
+<label>สถานะ<select id="edit-status"><option value="alive">ALIVE — ยังมีชีวิต</option><option value="dead">DEAD — เสียชีวิต</option></select></label>
+<label>ที่อยู่รูปภาพ<input id="edit-image" placeholder="assets/players/example.png หรือ https://..."></label>
+<label>หรือเลือกรูปจากเครื่อง<input id="edit-file" type="file" accept="image/png,image/jpeg,image/webp,image/gif"></label>
+<button type="button" id="remove-image">นำรูปออก</button>
+<label>ประวัติตัวละคร<textarea id="edit-bio"></textarea></label>
+<div class="actions"><button type="submit">บันทึก</button><button type="button" id="cancel-edit">ยกเลิก</button></div>
+</form></dialog>
+<script src="players-data.js"></script>
+<script>
+'use strict';
+const STORAGE_KEY = 'dino-isaan-players-v1';
+const $ = id => document.getElementById(id);
+const validImage = value => !value || /^(https?:\/\/|data:image\/(png|jpeg|webp|gif);base64,)/i.test(value) || /^(?![a-z]+:|\/\/)[\w./-]+\.(png|jpe?g|webp|gif)$/i.test(value);
+const validPlayers = value => Array.isArray(value) && value.length === 13 && value.every((p,i) => p && p.id === i+1 && typeof p.name === 'string' && p.name.trim() && ['alive','dead'].includes(p.status) && typeof p.bio === 'string' && typeof p.image === 'string' && validImage(p.image));
+let players = structuredClone(window.PLAYER_DATA);
+let editing = false, selectedId = null, lastCard = null, pendingImage = null;
+try { const saved = JSON.parse(localStorage.getItem(STORAGE_KEY)); if(validPlayers(saved)) { players=saved; $('notice').textContent='กำลังแสดงข้อมูลที่บันทึกไว้ในเบราว์เซอร์นี้'; } } catch (_) {}
+function portrait(player, className) {
+  const placeholder=document.createElement('div'); placeholder.className=className+' placeholder'; placeholder.textContent='ยังไม่มีรูป';
+  if(!player.image) return placeholder;
+  const img=document.createElement('img'); img.className=className; img.alt=player.name; img.src=player.image; img.loading='lazy';
+  img.addEventListener('error',()=>img.replaceWith(placeholder),{once:true}); return img;
+}
+function render() {
+  $('player-grid').replaceChildren();
+  players.forEach((player,index)=>{
+    const card=document.createElement('button'); card.type='button'; card.className='player-card '+player.status+'-card';
+    card.append(portrait(player,'player-img'));
+    const name=document.createElement('div'); name.className='player-name'; name.textContent=(index+1)+'. '+player.name;
+    const status=document.createElement('div'); status.className='status-text'; status.textContent=player.status==='alive'?'● ALIVE':'✖ DEAD';
+    card.append(name,status); card.addEventListener('click',()=>{lastCard=card; selectedId=player.id; editing?openEditor(player):openBio(player);});
+    $('player-grid').append(card);
+  });
+  $('count-display').textContent=players.filter(p=>p.status==='alive').length+' / '+players.length;
+}
+function openBio(player) {
+  $('bio-name').textContent=player.name; $('bio-text').textContent=player.bio || 'ยังไม่มีประวัติตัวละคร'; $('bio-image').replaceChildren(portrait(player,'modal-img')); $('bio-dialog').showModal();
+}
+function openEditor(player) {
+  $('edit-name').value=player.name; $('edit-status').value=player.status; $('edit-image').value=player.image; $('edit-bio').value=player.bio; $('edit-file').value=''; pendingImage=null; $('edit-dialog').showModal();
+}
+$('edit-toggle').addEventListener('click',()=>{editing=!editing; $('edit-toggle').textContent=editing?'เสร็จสิ้นการแก้ไข':'แก้ไขข้อมูลผู้เล่น'; $('edit-toggle').setAttribute('aria-pressed',String(editing)); ['export','reset','edit-help'].forEach(id=>$(id).hidden=!editing);});
+$('close-bio').addEventListener('click',()=>$('bio-dialog').close());
+$('cancel-edit').addEventListener('click',()=>$('edit-dialog').close());
+for(const id of ['bio-dialog','edit-dialog']) { $(id).addEventListener('click',event=>{if(event.target===$(id)){const r=$(id).getBoundingClientRect(); if(event.clientX<r.left||event.clientX>r.right||event.clientY<r.top||event.clientY>r.bottom) $(id).close();}}); $(id).addEventListener('close',()=>lastCard?.focus()); }
+$('edit-file').addEventListener('change',async()=>{
+  const file=$('edit-file').files[0]; pendingImage=null; if(!file)return;
+  if(!['image/png','image/jpeg','image/webp','image/gif'].includes(file.type)||file.size>8*1024*1024){alert('เลือกรูป PNG, JPG, WEBP หรือ GIF ขนาดไม่เกิน 8 MB'); $('edit-file').value='';return;}
+  pendingImage=new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file);});
+});
+$('remove-image').addEventListener('click',()=>{$('edit-image').value='';$('edit-file').value='';pendingImage=null;});
+$('edit-image').addEventListener('input',()=>{$('edit-file').value='';pendingImage=null;});
+$('edit-form').addEventListener('submit',async event=>{
+  event.preventDefault(); const name=$('edit-name').value.trim(); if(!name){$('edit-name').focus();return;}
+  let image=$('edit-image').value.trim(); try{if(pendingImage)image=await pendingImage;}catch(_){alert('อ่านรูปไม่สำเร็จ กรุณาเลือกรูปอีกครั้ง');return;}
+  if(!validImage(image)){alert('กรุณาใช้ที่อยู่รูปภาพที่ถูกต้อง');return;}
+  const next=players.map(p=>p.id===selectedId?{...p,name,image,status:$('edit-status').value,bio:$('edit-bio').value}:p);
+  try{localStorage.setItem(STORAGE_KEY,JSON.stringify(next));}catch(_){alert('พื้นที่จัดเก็บไม่พอหรือเบราว์เซอร์ไม่อนุญาตให้บันทึก กรุณาใช้รูปที่เล็กลง');return;}
+  players=next; $('edit-dialog').close(); render(); $('notice').textContent='บันทึกในเบราว์เซอร์นี้แล้ว — ดาวน์โหลดข้อมูลเพื่อนำไปอัปเดตเว็บไซต์';
+});
+$('export').addEventListener('click',()=>{
+  const content='// ข้อมูลผู้เล่น — แก้ไขได้จากหน้า Player\nwindow.PLAYER_DATA = '+JSON.stringify(players,null,2)+';\n';
+  const url=URL.createObjectURL(new Blob([content],{type:'text/javascript;charset=utf-8'})); const a=document.createElement('a');a.href=url;a.download='players-data.js';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+$('reset').addEventListener('click',()=>{if(!confirm('ล้างการแก้ไขในเบราว์เซอร์นี้และกลับไปใช้ข้อมูลเว็บไซต์หรือไม่?'))return;try{localStorage.removeItem(STORAGE_KEY);}catch(_){alert('ล้างข้อมูลไม่สำเร็จ');return;}players=structuredClone(window.PLAYER_DATA);render();$('notice').textContent='กลับไปใช้ข้อมูลเว็บไซต์แล้ว';});
+render();
+</script>
 </body>
 </html>
