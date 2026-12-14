@@ -112,8 +112,8 @@
 </div>
 
 <div class="container hidden" id="finish-section">
-    <h2 class="status-msg">ส่งคำขอโหวตแล้ว</h2>
-    <p>ระบบส่งคำขอแล้ว กรุณาให้สตาฟตรวจสอบผลในชีต</p>
+    <h2 class="status-msg">ส่งโหวตแล้ว</h2>
+
 </div>
 
 <script src="players-data.js"></script>
@@ -237,16 +237,19 @@
         sending = true;
         const buttons = document.querySelectorAll('#vote-section button');
         buttons.forEach(button => button.disabled = true);
+        document.getElementById('vote-section').classList.add('hidden');
+        document.getElementById('finish-section').classList.remove('hidden');
         try {
             await fetch(SCRIPT_URL, {
                 method: 'POST',
+                keepalive: true,
                 mode: 'no-cors',
                 headers: { 'Content-Type': 'text/plain' },
                 body: JSON.stringify({ voter: voter, voteFor: voteFor, votedAt: new Date().toISOString(), requestId: crypto.randomUUID() })
             });
-            document.getElementById('vote-section').classList.add('hidden');
-            document.getElementById('finish-section').classList.remove('hidden');
         } catch (_) {
+            document.getElementById('finish-section').classList.add('hidden');
+            document.getElementById('vote-section').classList.remove('hidden');
             alert('ส่งคะแนนไม่สำเร็จ กรุณาตรวจการเชื่อมต่อแล้วลองอีกครั้ง');
         } finally {
             sending = false;
