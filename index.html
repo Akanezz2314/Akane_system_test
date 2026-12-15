@@ -95,9 +95,8 @@
 <canvas id="particle-canvas"></canvas>
 
 <div class="container" id="login-section">
-    <h2>🔓 ยืนยันตัวตน</h2>
-    <p>กรุณากรอกชื่อตัวละครของท่าน</p>
-    <input type="text" id="player-name" placeholder="ชื่อตัวละครของคุณ...">
+    <h2><label for="player-name">ผู้โหวต</label></h2>
+    <select id="player-name" required></select>
     <button class="btn-vote" onclick="checkUser()">เข้าสู่หน้าโหวต</button>
 </div>
 
@@ -177,14 +176,25 @@
 
     // รายชื่อและรูปใช้ข้อมูลชุดเดียวกับหน้า Player
     const roster = window.PLAYER_DATA;
-    const allowedUsers = [...roster.map(player => player.name), "Staff_01", "Staff_02", "Admin_Test"];
+    const voters = document.getElementById('player-name');
     const targets = document.getElementById('vote-target');
-    roster.forEach(player => {
-        const option = document.createElement('option');
-        option.value = player.name;
-        option.textContent = player.name;
-        targets.append(option);
-    });
+    let allowedUsers, currentUser = '';
+    function refreshChoices() {
+        const voter = voters.value, target = targets.value;
+        const names = roster.map(p => p.name);
+        allowedUsers = [...names, 'Admin'];
+        voters.replaceChildren(new Option('เลือกชื่อตัวละคร', ''), ...allowedUsers.map(n => new Option(n, n)));
+        voters.options[0].disabled = true;
+        voters.value = allowedUsers.includes(voter) ? voter : '';
+        targets.replaceChildren(...names.map(n => new Option(n, n)));
+        if (names.includes(target)) targets.value = target;
+        if (currentUser && !voters.value && !sending) {
+            currentUser = '';
+            document.getElementById('vote-section').classList.add('hidden');
+            document.getElementById('login-section').classList.remove('hidden');
+        }
+        updateTargetPreview();
+    }
     function updateTargetPreview() {
         const player = roster.find(player => player.name === targets.value);
         const preview = document.getElementById('target-preview');
@@ -202,23 +212,18 @@
         }
     }
     targets.addEventListener('change', updateTargetPreview);
-    updateTargetPreview();
-    document.getElementById('player-name').addEventListener('keydown', event => {
-        if (event.key === 'Enter') checkUser();
-    });
-
-    let currentUser = "";
+    refreshChoices();
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwJjpt07MK2zJqZemL1Lj_MXTkxiltnxxTPr5KUIcy15qlqmOZKh-bJeCEEhIGvjuyXlg/exec";
 
     function checkUser() {
-        const nameInput = document.getElementById('player-name').value.trim();
+        const nameInput = voters.value;
         if (allowedUsers.includes(nameInput)) {
             currentUser = nameInput;
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('vote-section').classList.remove('hidden');
             document.getElementById('welcome-msg').innerText = "สวัสดีท่าน " + currentUser;
         } else {
-            alert("ขออภัย ไม่พบชื่อ '" + nameInput + "' ในระบบ");
+            voters.reportValidity();
         }
     }
 
@@ -257,7 +262,11 @@
         }
     }
 
-window.addEventListener('player-roster-updated',()=>{roster.splice(0,roster.length,...window.PLAYER_DATA);allowedUsers.splice(0,allowedUsers.length,...roster.map(p=>p.name),'Staff_01','Staff_02','Admin_Test');targets.replaceChildren();roster.forEach(p=>{const o=document.createElement('option');o.value=p.name;o.textContent=p.name;targets.append(o);});updateTargetPreview();});</script>
+    window.addEventListener('player-roster-updated', () => {
+        roster.splice(0, roster.length, ...window.PLAYER_DATA);
+        refreshChoices();
+    });
+</script>
 <script src="roster-client.js"></script>
 </body>
 </html>

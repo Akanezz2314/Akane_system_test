@@ -86,7 +86,7 @@ window.PLAYER_DATA = [
   },
   {
     "id": 13,
-    "name": "แองจี้",
+    "name": "สปีโน่ลูกป๊า",
     "image": "",
     "status": "alive",
     "bio": ""
