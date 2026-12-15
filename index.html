@@ -88,6 +88,7 @@
         button:disabled { opacity:.6; cursor:wait; }
         .hidden { display: none; }
         .status-msg { color: #38bdf8; font-weight: bold; margin-top: 20px; font-size: 1.3rem; }
+    button[hidden] { display: none !important; }
     </style>
 </head>
 <body>
@@ -219,6 +220,7 @@
         const nameInput = voters.value;
         if (allowedUsers.includes(nameInput)) {
             currentUser = nameInput;
+            checkSkip();
             document.getElementById('login-section').classList.add('hidden');
             document.getElementById('vote-section').classList.remove('hidden');
             document.getElementById('welcome-msg').innerText = "สวัสดีท่าน " + currentUser;
@@ -232,9 +234,36 @@
         sendData(currentUser, target);
     }
 
-    function skipVote() {
-        sendData(currentUser, "ข้ามการโหวต");
+    const skipButton = document.querySelector('button[onclick="skipVote()"]');
+    let checkId = 0;
+    async function checkSkip() {
+        const id = ++checkId;
+        try {
+            const response = await fetch(SCRIPT_URL + '?mode=skip&t=' + Date.now(), {cache:'no-store'});
+            const enabled = await response.json();
+            if (id !== checkId) return false;
+            skipButton.hidden = enabled !== true;
+            return enabled === true;
+        } catch (_) {
+            if (id === checkId) skipButton.hidden = true;
+            return false;
+        }
     }
+    async function skipVote() {
+        if (sending || skipButton.disabled) return;
+        skipButton.disabled = true;
+        const allowed = await checkSkip();
+        if (sending) return;
+        skipButton.disabled = false;
+        if (allowed) sendData(currentUser, 'ข้ามการโหวต');
+        else alert('ขณะนี้ไม่สามารถข้ามโหวตได้ กรุณาเลือกผู้เล่น');
+    }
+    skipButton.hidden = true;
+    checkSkip();
+    window.addEventListener('focus', () => { if (!skipButton.disabled) checkSkip(); });
+    setInterval(() => {
+        if (!document.hidden && !skipButton.disabled && !document.getElementById('vote-section').classList.contains('hidden')) checkSkip();
+    }, 30000);
 
     let sending = false;
     async function sendData(voter, voteFor) {
